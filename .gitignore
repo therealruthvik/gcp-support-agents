@@ -1,0 +1,28 @@
+# Secrets
+.env
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+
+# FAISS index (built at runtime)
+knowledge_base/faiss_index/
+knowledge_base/faiss_index.pkl
+
+# Terraform state
+.terraform/
+*.tfstate
+*.tfstate.backup
+.terraform.lock.hcl
+
+# IDE
+.idea/
+.vscode/
+*.swp

@@ -1,0 +1,16 @@
+BILLING FAQ
+
+Q: How do I request a refund?
+A: Refunds are processed within 5-7 business days. Contact support with your order ID. Eligible within 30 days of charge.
+
+Q: How do I update my payment method?
+A: Go to Account > Billing > Payment Methods. Add new card and set as default. Old card removed automatically on next billing cycle.
+
+Q: Why was I charged twice?
+A: Duplicate charges occur if payment failed and retried. Check bank statement date — pending charges may appear twice temporarily. If confirmed duplicate, we issue full refund within 3 days.
+
+Q: Can I change my subscription plan mid-cycle?
+A: Yes. Upgrades apply immediately (prorated). Downgrades apply at next billing cycle start.
+
+Q: What payment methods do you accept?
+A: Visa, Mastercard, American Express, PayPal, wire transfer for enterprise accounts.

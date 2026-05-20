@@ -1,0 +1,70 @@
+steps:
+  # Build API image
+  - name: gcr.io/cloud-builders/docker
+    args:
+      - build
+      - -t
+      - ${_REGION}-docker.pkg.dev/${PROJECT_ID}/support-agents/api:${BUILD_ID}
+      - -t
+      - ${_REGION}-docker.pkg.dev/${PROJECT_ID}/support-agents/api:latest
+      - .
+
+  # Push
+  - name: gcr.io/cloud-builders/docker
+    args:
+      - push
+      - --all-tags
+      - ${_REGION}-docker.pkg.dev/${PROJECT_ID}/support-agents/api
+
+  # Deploy API to Cloud Run
+  - name: gcr.io/google.com/cloudsdktool/cloud-sdk
+    entrypoint: gcloud
+    args:
+      - run
+      - deploy
+      - support-agents-api
+      - --image=${_REGION}-docker.pkg.dev/${PROJECT_ID}/support-agents/api:${BUILD_ID}
+      - --region=${_REGION}
+      - --platform=managed
+      - --allow-unauthenticated
+      - --memory=2Gi
+      - --cpu=2
+      - --min-instances=1
+      - --max-instances=10
+      - --update-env-vars=GCP_PROJECT_ID=${PROJECT_ID},GCP_REGION=${_REGION},VERTEX_LLM_MODEL=gemini-2.5-flash
+
+  # Build UI image
+  - name: gcr.io/cloud-builders/docker
+    args:
+      - build
+      - -f
+      - ui/Dockerfile
+      - -t
+      - ${_REGION}-docker.pkg.dev/${PROJECT_ID}/support-agents/ui:${BUILD_ID}
+      - .
+
+  - name: gcr.io/cloud-builders/docker
+    args:
+      - push
+      - ${_REGION}-docker.pkg.dev/${PROJECT_ID}/support-agents/ui:${BUILD_ID}
+
+  # Deploy UI to Cloud Run
+  - name: gcr.io/google.com/cloudsdktool/cloud-sdk
+    entrypoint: gcloud
+    args:
+      - run
+      - deploy
+      - support-agents-ui
+      - --image=${_REGION}-docker.pkg.dev/${PROJECT_ID}/support-agents/ui:${BUILD_ID}
+      - --region=${_REGION}
+      - --platform=managed
+      - --allow-unauthenticated
+      - --memory=1Gi
+      - --port=8501
+      - --set-env-vars=API_URL=https://support-agents-api-909041438646.us-central1.run.app
+
+substitutions:
+  _REGION: us-central1
+
+options:
+  logging: CLOUD_LOGGING_ONLY

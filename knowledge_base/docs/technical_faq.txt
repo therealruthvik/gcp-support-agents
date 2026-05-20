@@ -1,0 +1,26 @@
+TECHNICAL TROUBLESHOOTING
+
+API Authentication Errors (401/403):
+- Verify API key in request header: Authorization: Bearer <key>
+- Keys expire after 90 days — regenerate in Dashboard > API Keys
+- Check IP allowlist in security settings if using static IPs
+
+Rate Limiting (429):
+- Free tier: 100 req/min. Pro: 1000 req/min. Enterprise: custom
+- Implement exponential backoff: start 1s, max 32s, jitter ±500ms
+- Check X-RateLimit-Remaining header
+
+Webhook Failures:
+- Endpoint must return 2xx within 10s or we retry
+- Retry schedule: 1m, 5m, 30m, 2h, 12h
+- Verify webhook secret via HMAC-SHA256 signature
+
+SDK Integration:
+- Python SDK: pip install our-sdk>=2.0
+- Node SDK: npm install @company/sdk@latest
+- Breaking change in v2: response.data is now response.result
+
+Data Sync Issues:
+- Cache TTL is 5 minutes — stale reads are normal
+- Force refresh: add Cache-Control: no-cache header
+- Bulk export endpoint: GET /v2/export?format=jsonl

@@ -1,0 +1,17 @@
+.git
+.venv
+venv
+__pycache__
+*.pyc
+*.pyo
+.pytest_cache
+*.egg-info
+dist
+build
+.env
+knowledge_base/faiss_index/
+knowledge_base/faiss_index.pkl
+.terraform
+*.tfstate
+*.tfstate.backup
+tests/
